@@ -1,0 +1,101 @@
+/* Layout wrapper */
+.movies-page {
+  min-height: 100vh;
+  background-color: lightslategray;
+  border-radius: 10px;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+}
+.title {
+  margin-left: 20px;
+  color: black;
+  margin-top: 20px;
+}
+/* Grid of movie cards */
+.home-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+  background-color: #8897a5;
+  min-height: 100vh;
+}
+
+/* Movie card */
+.movie-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: center;
+  margin: 10px;
+  padding: 10px;
+  width: 220px;
+  min-height: 450px;
+  border-radius: 12px;
+  background-color: #f4f4f4; /* optional subtle card bg */
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.movie-container:hover {
+  transform: translateY(-4px);
+}
+
+/* Poster */
+.movie-img {
+  width: 200px;
+  align-self: center;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.movie-img:hover {
+  transform: scale(1.05);
+}
+
+/* Title & rating */
+.movie-title {
+  width: 200px;
+  margin: 6px 0 0 0;
+}
+
+.movie-rating {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 2px 0;
+}
+
+/* Details button */
+.details-button {
+  margin-top: 8px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.details-button:hover {
+  background-color: #0056b3;
+}
+
+.pagination {
+  display: flex;
+  align-self: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagin-button{
+  height: 20px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}

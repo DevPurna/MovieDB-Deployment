@@ -1,0 +1,217 @@
+/* ---------- GLOBAL LAYOUT ---------- */
+.parent-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+}
+
+/* ---------- MOVIE DETAILS (Banner Section) ---------- */
+.movie-details {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+  min-height: 500px;
+  gap: 40px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.blurred-background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(12px);
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 1;
+}
+
+.single-movie-img {
+  width: 220px;
+  height: auto;
+  max-height: 330px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.text-container {
+  color: #fff;
+  z-index: 2;
+  max-width: 650px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.movie-title {
+  margin: 0 0 8px 0;
+  font-size: 2rem;
+}
+
+.movie-rating {
+  margin: 0 0 16px 0;
+  font-size: 1.1rem;
+}
+
+/* ---------- CAST SECTION ---------- */
+.cast-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 10px 20px;
+  background-color: #ffffff;
+}
+
+.cast-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 140px;
+  padding: 12px;
+  border-radius: 10px;
+  background-color: #d5c5ab;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.cast-card:hover {
+  transform: translateY(-4px);
+}
+
+.profile-img {
+  width: 120px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.actor-name {
+  font-weight: bold;
+  margin: 0;
+}
+
+.character-name {
+  font-size: 0.85rem;
+  margin: 4px 0 0 0;
+  color: #333;
+}
+
+/* ----- Responsive tweaks for cast ----- */
+
+/* Mobile */
+@media (max-width: 576px) {
+  .movie-details {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .single-movie-img {
+    width: 70%;
+    max-width: 280px;
+  }
+
+  .text-container {
+    max-width: 100%;
+    font-size: 0.9rem;
+  }
+
+  .movie-title {
+    font-size: 1.5rem;
+  }
+
+  .cast-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+  }
+
+  .cast-card {
+    width: 90%;
+    margin: 10px;
+  }
+}
+
+/* Tablet (Medium devices: ≥768px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .movie-details {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 30px;
+  }
+
+  .single-movie-img {
+    width: 200px;
+    max-height: 300px;
+  }
+
+  .text-container {
+    font-size: 1rem;
+    max-width: 500px;
+  }
+
+  .movie-title {
+    font-size: 1.8rem;
+  }
+
+  .cast-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+  }
+
+  .cast-card {
+    width: 90%;
+    margin: 10px;
+  }
+}
+
+/* Large devices (≥1025px) */
+@media (min-width: 1025px) {
+  .movie-details {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 60px;
+    gap: 50px;
+  }
+
+  .single-movie-img {
+    width: 250px;
+    max-height: 380px;
+  }
+
+  .text-container {
+    font-size: 1.05rem;
+    max-width: 700px;
+  }
+
+  .movie-title {
+    font-size: 2.2rem;
+  }
+
+  .cast-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 25px;
+    justify-items: center;
+  }
+
+  .cast-card {
+    width: 90%;
+    max-width: 200px;
+    margin: 10px;
+  }
+}
